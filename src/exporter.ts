@@ -1,35 +1,15 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { Champion } from "./ast.js";
+import { generateChampionTypes, serializeResults } from "./serialization.js";
 
-export function serializeResults(champions: Champion[]): string {
-  return `${JSON.stringify(champions, null, 2)}\n`;
-}
+export { generateChampionTypes, serializeResults };
 
 export async function exportResults(
   champions: Champion[],
   outputPath: string,
 ): Promise<void> {
   await writeFile(outputPath, serializeResults(champions), "utf8");
-}
-
-export function generateChampionTypes(): string {
-  return `export interface Champion {
-  name: string;
-  role: string;
-  damage_type: string;
-  mobility: string;
-  difficulty: string;
-  playstyle: string[];
-  counters: {
-    strong_vs: string[];
-    weak_vs: string[];
-  };
-  builds: Record<string, string[]>;
-}
-
-export type ChampionData = Champion[];
-`;
 }
 
 export async function generateChampionArtifacts(
