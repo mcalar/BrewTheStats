@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A beginner-friendly guide to BrewTheStats and its query language."
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <title>How to use BrewTheStats</title>
+  </head>
+  <body>
+    <header class="page-header guide-header">
+      <p class="eyebrow">BREWTHESTATS / THE QUICK GUIDE</p>
+      <h1>How to use the workbench</h1>
+      <p>
+        No programming-language background needed. This page walks through the
+        sample and explains what the parser is doing.
+      </p>
+      <a class="guide-link" href="./index.html">Back to the workbench</a>
+    </header>
+
+    <main class="guide-page">
+      <section class="panel guide-card">
+        <p class="eyebrow">THE SHORT VERSION</p>
+        <h2>Describe champions, then ask questions</h2>
+        <p>
+          A <code>.brew</code> file is ordinary text written in a small set of
+          rules. First it describes champion details. Then it names queries,
+          which are filters such as “find mid-lane champions with high
+          mobility.”
+        </p>
+        <ol class="guide-steps">
+          <li>Open the workbench. A sample file is already loaded.</li>
+          <li>Click <strong>Parse + validate</strong> to check the file.</li>
+          <li>Choose a query and click <strong>Run query</strong>.</li>
+          <li>Use the download buttons if you want to save the results.</li>
+        </ol>
+      </section>
+
+      <section class="panel guide-card">
+        <p class="eyebrow">A SMALL EXAMPLE</p>
+        <h2>Champion facts and a query</h2>
+        <pre class="guide-code"><code>champion Yasuo {
+role: "mid"
+damage_type: "ad"
+mobility: "high"
+difficulty: "high"
+playstyle: ["aggressive", "burst"]
+counters {
+strong_vs: ["fighters"]
+weak_vs: ["cc", "mages"]
+}
+builds {
+crit: ["IE", "RFC"]
+}
+}
+
+query quick_mid_recs {
+WHERE role == "mid"
+AND mobility == "high"
+}</code></pre>
+        <p>
+          Champion names go after <code>champion</code>. Text values use double
+          quotes. Lists use square brackets with commas between items. A query
+          starts with <code>WHERE</code> and checks fields from the champion
+          data.
+        </p>
+      </section>
+
+      <section class="panel guide-card">
+        <p class="eyebrow">QUERY CHEAT SHEET</p>
+        <h2>Fields and operators</h2>
+        <dl class="guide-list">
+          <dt>Single-value fields</dt>
+          <dd><code>role</code>, <code>damage_type</code>, <code>mobility</code>, <code>difficulty</code></dd>
+          <dt>List fields</dt>
+          <dd><code>playstyle</code>, <code>counters.strong_vs</code>, <code>counters.weak_vs</code>, and <code>builds.&lt;name&gt;</code></dd>
+          <dt><code>==</code> and <code>!=</code></dt>
+          <dd>Check whether a single-value field is equal or not equal to text. Example: <code>role == "mid"</code>.</dd>
+          <dt><code>CONTAINS</code> and <code>NOT CONTAINS</code></dt>
+          <dd>Check whether text is present in a value or list. Example: <code>playstyle CONTAINS "aggressive"</code>.</dd>
+          <dt><code>AND</code> and <code>OR</code></dt>
+          <dd>Join checks. <code>AND</code> is evaluated before <code>OR</code>.</dd>
+        </dl>
+      </section>
+
+      <section class="panel guide-card">
+        <p class="eyebrow">WHAT THE WORDS MEAN</p>
+        <h2>The parser, without the jargon</h2>
+        <dl class="guide-list">
+          <dt>DSL</dt>
+          <dd>A small, purpose-built language. Brew’s words describe champions and filters.</dd>
+          <dt>Tokens</dt>
+          <dd>The pieces the text is split into, like <code>query</code>, a field name, a quote, or <code>==</code>.</dd>
+          <dt>Parser</dt>
+          <dd>The part that checks whether those pieces are arranged in a valid Brew sentence.</dd>
+          <dt>AST</dt>
+          <dd>A tidy, structured version of the file that the computer can inspect and use.</dd>
+          <dt>Validation</dt>
+          <dd>A second check that fields exist and operators fit the kind of value being checked.</dd>
+          <dt>Run</dt>
+          <dd>Apply a valid query to the champion list and show the matches.</dd>
+        </dl>
+      </section>
+
+      <section class="panel guide-card">
+        <p class="eyebrow">WHEN SOMETHING GOES WRONG</p>
+        <h2>Common fixes</h2>
+        <ul class="guide-steps">
+          <li><strong>Unknown field:</strong> check the spelling. Field names are listed above.</li>
+          <li><strong>Wrong operator:</strong> use <code>CONTAINS</code> for lists such as <code>playstyle</code>.</li>
+          <li><strong>String or list error:</strong> put text in double quotes and list values in <code>["one", "two"]</code>.</li>
+          <li><strong>“Unparsed edits”:</strong> parse again after changing the text. The workbench also reparses when you run a query.</li>
+        </ul>
+        <p>
+          This is a testing workbench only. It runs in your browser, makes no
+          backend calls, and is not connected to the parent project.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <span>Testing only. Not connected to the parent project.</span>
+    </footer>
+  </body>
+</html>

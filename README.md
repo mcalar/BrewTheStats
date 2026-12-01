@@ -1,6 +1,6 @@
 # BrewTheStats
 
-BrewTheStats is a Node.js command-line DSL for defining League of Legends champion data and filtering it with named queries. It uses Chevrotain for parsing and validates definitions before execution or export.
+BrewTheStats is a small language and browser workbench for defining League of Legends champion data and filtering it with named queries. It uses Chevrotain to parse `.brew` files, checks them for mistakes, and can run queries against champion data. The local browser page is designed for trying the project without needing command-line experience.
 
 ## Setup
 
@@ -55,15 +55,17 @@ brewthestats generate <file.brew> [--out-dir <dir>]
 
 `export` writes a JSON array to `results.json` by default. `generate` validates the champion definitions and writes `champions.json` and `champions.d.ts` to the current directory unless `--out-dir` is specified. The generated JSON is an array of objects matching the `Champion` schema.
 
-## Local browser workbench
+## Browser workbench
 
-For a small browser-based way to try the parser without running CLI commands:
+Start the browser workbench:
 
 ```sh
 npm run web
 ```
 
-Open the local URL printed by Vite. The page starts with `meta.brew`; you can edit it or open another `.brew` file, inspect tokens and AST, run one or all queries, and download query JSON or generated champion artifacts. It runs locally and is not integrated into SpillTheStats.
+Open the local URL printed by Vite. The sample `meta.brew` is loaded automatically. Click **Parse + validate**, select a query, and click **Run query** to see matching champions. You can also open another `.brew` file, inspect its tokens and AST, run all queries, and download JSON or generated champion types.
+
+The **New to Brew? Read the quick guide** link in the workbench explains the file format and parser terms in plain language. It includes a small example and tips for fixing common errors.
 
 The GitHub Pages workflow deploys this static workbench on pushes to `main`. The deployed page is public and makes no backend calls.
 
@@ -72,5 +74,7 @@ The GitHub Pages workflow deploys this static workbench on pushes to `main`. The
 ```sh
 npm test
 npm run typecheck
+npm run typecheck:web
 npm run build
+npm run web:build
 ```
