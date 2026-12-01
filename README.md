@@ -65,7 +65,7 @@ npm run web
 
 Open the local URL printed by Vite. The sample `meta.brew` is loaded automatically. Click **Parse + validate**, select a query, and click **Run query** to see matching champions. You can also open another `.brew` file, inspect its tokens and AST, run all queries, and download JSON or generated champion types.
 
-The **New to Brew? Read the quick guide** link in the workbench explains the file format and parser terms in plain language. It includes a small example and tips for fixing common errors.
+The **New to Brew? Read the quick guide** link in the workbench explains the file format and parser terms in plain language. It lists the values used in `meta.brew` (such as `cc`, `aggressive`, `mid`, and `high`) and explains that these are example labels rather than a fixed vocabulary; use matching spellings in your data and queries.
 
 The GitHub Pages workflow deploys this static workbench on pushes to `main`. The deployed page is public and makes no backend calls.
 

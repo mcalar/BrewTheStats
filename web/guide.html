@@ -15,33 +15,43 @@
       <p class="eyebrow">BREWTHESTATS / THE QUICK GUIDE</p>
       <h1>How to use the workbench</h1>
       <p>
-        No programming-language background needed. This page walks through the
-        sample and explains what the parser is doing.
+        You already know League of Legends. Brew is just a consistent way to
+        write champion notes and filter them. No programming-language background
+        is needed.
       </p>
       <a class="guide-link" href="./index.html">Back to the workbench</a>
     </header>
+
+    <nav class="guide-index" aria-label="Guide sections">
+      <a href="#champion-data">Champion cards</a>
+      <a href="#value-guide">Example values</a>
+      <a href="#query-guide">Queries</a>
+      <a href="#language-words">Language words</a>
+      <a href="#workbench-buttons">Workbench buttons</a>
+      <a href="#common-problems">Common problems</a>
+    </nav>
 
     <main class="guide-page">
       <section class="panel guide-card">
         <p class="eyebrow">THE SHORT VERSION</p>
         <h2>Describe champions, then ask questions</h2>
         <p>
-          A <code>.brew</code> file is ordinary text written in a small set of
-          rules. First it describes champion details. Then it names queries,
-          which are filters such as “find mid-lane champions with high
-          mobility.”
+          A <code>.brew</code> file is a plain-text notebook. Each
+          <code>champion</code> section is like one champion's data card. Each
+          <code>query</code> section is a saved filter, like “show me mid-lane
+          champions with high mobility and an aggressive playstyle.”
         </p>
         <ol class="guide-steps">
-          <li>Open the workbench. A sample file is already loaded.</li>
-          <li>Click <strong>Parse + validate</strong> to check the file.</li>
-          <li>Choose a query and click <strong>Run query</strong>.</li>
-          <li>Use the download buttons if you want to save the results.</li>
+          <li>Go back to the workbench. The included sample is already loaded.</li>
+          <li>Click <strong>Parse + validate</strong>. Brew checks the file and lists any problems.</li>
+          <li>Choose a saved query and click <strong>Run query</strong>, or click <strong>Run all</strong>.</li>
+          <li>Read the champion names in the result box. Download a JSON file if you want to keep the output.</li>
         </ol>
       </section>
 
       <section class="panel guide-card">
         <p class="eyebrow">A SMALL EXAMPLE</p>
-        <h2>Champion facts and a query</h2>
+        <h2>One champion card and one filter</h2>
         <pre class="guide-code"><code>champion Yasuo {
 role: "mid"
 damage_type: "ad"
@@ -62,10 +72,116 @@ WHERE role == "mid"
 AND mobility == "high"
 }</code></pre>
         <p>
-          Champion names go after <code>champion</code>. Text values use double
-          quotes. Lists use square brackets with commas between items. A query
-          starts with <code>WHERE</code> and checks fields from the champion
-          data.
+          Read it from top to bottom. The first block records facts about
+          Yasuo. The second block asks Brew to find champions whose
+          <code>role</code> is exactly <code>mid</code> and whose
+          <code>mobility</code> is exactly <code>high</code>. Both checks must
+          match because they are joined by <code>AND</code>.
+        </p>
+      </section>
+
+      <section id="champion-data" class="panel guide-card">
+        <p class="eyebrow">CHAMPION DATA</p>
+        <h2>What belongs in a champion card?</h2>
+        <p>
+          A champion starts with <code>champion</code>, a name, and an opening
+          brace <code>{</code>. The closing brace <code>}</code> ends the card.
+          Inside it, every champion must have these five fields:
+        </p>
+        <ul class="guide-steps">
+          <li><code>role</code>: the lane or position label, such as <code>"mid"</code>.</li>
+          <li><code>damage_type</code>: a damage label, such as <code>"ad"</code> or <code>"ap"</code>.</li>
+          <li><code>mobility</code> and <code>difficulty</code>: text labels, such as <code>"high"</code>, <code>"medium"</code>, or <code>"low"</code>.</li>
+          <li><code>playstyle</code>: a list of zero or more tags, such as <code>["aggressive", "burst"]</code>.</li>
+        </ul>
+        <p>
+          Every card also needs a <code>counters</code> block with both
+          <code>strong_vs</code> and <code>weak_vs</code> lists. A
+          <code>builds</code> block is optional; use it for named item sets.
+          Empty lists are okay, for example <code>playstyle: []</code> or
+          <code>weak_vs: []</code>.
+        </p>
+        <p>
+          The punctuation has a job: <code>:</code> separates a field name
+          from its value; <code>[]</code> marks a list; commas separate list
+          items; and braces group a champion, counter, build, or query block.
+          Follow the example's shape and keep every opening brace and bracket
+          paired with a closing one.
+        </p>
+      </section>
+
+      <section id="value-guide" class="panel guide-card">
+        <p class="eyebrow">WORDS IN THE SAMPLE DATA</p>
+        <h2>What values can I write?</h2>
+        <p>
+          Values like <code>"cc"</code> and <code>"aggressive"</code> are labels
+          in your champion data, not special Brew commands. The current checker
+          requires the right field and value type, but it does not limit you to
+          a built-in vocabulary. These are the example values used by
+          <code>meta.brew</code>:
+        </p>
+        <div class="table-wrap">
+          <table class="value-table">
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Meaning and examples from <code>meta.brew</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><code>role</code></th><td>One text label for position: <code>mid</code>, <code>top</code>.</td></tr>
+              <tr><th scope="row"><code>damage_type</code></th><td>One text label for damage: <code>ad</code>, <code>ap</code>.</td></tr>
+              <tr><th scope="row"><code>mobility</code></th><td>One text label: <code>high</code>, <code>low</code>.</td></tr>
+              <tr><th scope="row"><code>difficulty</code></th><td>One text label: <code>high</code>, <code>medium</code>, <code>low</code>.</td></tr>
+              <tr><th scope="row"><code>playstyle</code></th><td>A list of playstyle tags: <code>aggressive</code>, <code>burst</code>, <code>melee</code>, <code>assassin</code>, <code>durable</code>, <code>fighter</code>, <code>mobile</code>.</td></tr>
+              <tr><th scope="row"><code>counters.strong_vs</code></th><td>A list of matchups or groups: <code>melee</code>, <code>fighters</code>, <code>mages</code>, <code>assassins</code>.</td></tr>
+              <tr><th scope="row"><code>counters.weak_vs</code></th><td>A list of matchups or groups: <code>cc</code>, <code>mages</code>, <code>tanks</code>, <code>ranged</code>, <code>assassins</code>.</td></tr>
+              <tr><th scope="row"><code>builds.&lt;name&gt;</code></th><td>A named item list. Example build names: <code>crit</code>, <code>lethality</code>, <code>assassin</code>, <code>fighter</code>, <code>mage</code>.</td></tr>
+              <tr><th scope="row">Items in a build</th><td><code>IE</code>, <code>RFC</code>, <code>BT</code>, <code>Youmuu</code>, <code>Edge of Night</code>, <code>Riftmaker</code>, <code>Zhonya</code>, <code>Luden</code>, <code>Black Cleaver</code>, <code>Sterak</code>, <code>Rabadon</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="guide-note">
+          For example, <code>cc</code> is just a label for crowd control and
+          <code>aggressive</code> is a playstyle label. Neither word has a
+          special meaning to the language. There is no built-in list of
+          allowed roles, playstyles, counter groups, or items. You could add
+          <code>"support"</code>, <code>"jungle"</code>, or
+          <code>"poke"</code> yourself. Just use the same spelling in the
+          champion card and the query. Brew compares values with matching
+          case, so <code>"Mid"</code> and <code>"mid"</code> are different.
+        </p>
+      </section>
+
+      <section id="query-guide" class="panel guide-card">
+        <p class="eyebrow">WRITE A QUERY</p>
+        <h2>Ask Brew for a set of champions</h2>
+        <p>
+          A query has a unique name and a body inside braces. It starts with
+          <code>WHERE</code>, then has one or more checks. Each check follows
+          this pattern:
+        </p>
+        <pre class="guide-code"><code>field operator "value"</code></pre>
+        <p>
+          For example, <code>role</code> is a field,
+          <code>==</code> is an operator, and <code>"mid"</code> is the value
+          being checked. In a field such as <code>counters.weak_vs</code>, the
+          dot means “look inside counters, then use weak_vs.”
+        </p>
+        <p>
+          You can use these fields in queries:
+          <code>role</code>, <code>damage_type</code>, <code>mobility</code>,
+          <code>difficulty</code>, <code>playstyle</code>,
+          <code>counters.strong_vs</code>, <code>counters.weak_vs</code>, and
+          <code>builds.&lt;name&gt;</code>. A build query such as
+          <code>builds.crit</code> works when at least one champion defines a
+          build named <code>crit</code>.
+        </p>
+        <p>
+          General pattern: <code>WHERE field operator "value"</code>. Replace
+          <code>field</code>, <code>operator</code>, and <code>value</code>
+          with real names and values; do not type those placeholder words
+          literally.
         </p>
       </section>
 
@@ -80,18 +196,55 @@ AND mobility == "high"
           <dt><code>==</code> and <code>!=</code></dt>
           <dd>Check whether a single-value field is equal or not equal to text. Example: <code>role == "mid"</code>.</dd>
           <dt><code>CONTAINS</code> and <code>NOT CONTAINS</code></dt>
-          <dd>Check whether text is present in a value or list. Example: <code>playstyle CONTAINS "aggressive"</code>.</dd>
+          <dd>On a single-value field, checks for a substring. On a list, checks for an exact list item. Example: <code>playstyle CONTAINS "aggressive"</code> finds the <code>"aggressive"</code> item.</dd>
           <dt><code>AND</code> and <code>OR</code></dt>
-          <dd>Join checks. <code>AND</code> is evaluated before <code>OR</code>.</dd>
+          <dd><code>AND</code> means every joined check must match. <code>OR</code> means either side can match. Brew checks <code>AND</code> before <code>OR</code>, and this version does not use parentheses to change that order.</dd>
         </dl>
+        <p>
+          Example: <code>WHERE role == "mid" AND mobility == "high"</code>
+          returns champions that satisfy both checks. Adding
+          <code>OR playstyle CONTAINS "durable"</code> also includes champions
+          with the <code>durable</code> tag. If a valid query returns no names,
+          it means no champion in the current file matched every required check.
+        </p>
+        <pre class="guide-code"><code>query mid_or_durable {
+WHERE role == "mid"
+OR playstyle CONTAINS "durable"
+}</code></pre>
+        <p>
+          In this example a champion matches if it is mid <em>or</em> its
+          <code>playstyle</code> list contains <code>"durable"</code>. The
+          command words like <code>WHERE</code> and <code>CONTAINS</code> are
+          case-insensitive; field names and quoted data values must match the
+          spelling and capitalization used in the champion data.
+        </p>
       </section>
 
       <section class="panel guide-card">
-        <p class="eyebrow">WHAT THE WORDS MEAN</p>
-        <h2>The parser, without the jargon</h2>
+        <p class="eyebrow">COMMAND WORDS AND DATA WORDS</p>
+        <h2>Which words are Brew instructions?</h2>
+        <p>
+          These words describe the file's structure or tell Brew how to compare
+          data: <code>champion</code>, <code>query</code>, <code>WHERE</code>,
+          <code>AND</code>, <code>OR</code>, <code>CONTAINS</code>,
+          <code>NOT</code>, <code>counters</code>, and <code>builds</code>.
+          The symbols <code>==</code> and <code>!=</code> are also operators.
+        </p>
+        <p>
+          Words inside quotes are data that you choose, not commands:
+          <code>"mid"</code>, <code>"cc"</code>, <code>"aggressive"</code>,
+          and <code>"IE"</code> are all values. Field names such as
+          <code>playstyle</code> and <code>weak_vs</code> are the labels used
+          for the parts of each champion card.
+        </p>
+      </section>
+
+      <section id="language-words" class="panel guide-card">
+        <p class="eyebrow">LANGUAGE BASICS</p>
+        <h2>What do these words mean?</h2>
         <dl class="guide-list">
           <dt>DSL</dt>
-          <dd>A small, purpose-built language. Brew’s words describe champions and filters.</dd>
+          <dd>A small, purpose-built language. Brew's words describe champion data and filters.</dd>
           <dt>Tokens</dt>
           <dd>The pieces the text is split into, like <code>query</code>, a field name, a quote, or <code>==</code>.</dd>
           <dt>Parser</dt>
@@ -105,18 +258,47 @@ AND mobility == "high"
         </dl>
       </section>
 
-      <section class="panel guide-card">
+      <section id="workbench-buttons" class="panel guide-card">
+        <p class="eyebrow">USE THE WORKBENCH</p>
+        <h2>What the buttons and panels do</h2>
+        <dl class="guide-list">
+          <dt>Open .brew</dt>
+          <dd>Load a file from your computer into the editor. It does not change the original file.</dd>
+          <dt>Parse + validate</dt>
+          <dd>Check the current text. Errors appear below the editor; when it passes, the query menu is updated.</dd>
+          <dt>Tokens</dt>
+          <dd>Open this panel to see the pieces recognized in the text, with line and column locations.</dd>
+          <dt>AST</dt>
+          <dd>Open this panel to see the structured champion and query data created from the text.</dd>
+          <dt>Run query / Run all</dt>
+          <dd>Get the champions that match the selected filter, or see a summary for each filter.</dd>
+          <dt>Download buttons</dt>
+          <dd>Save query results as JSON, all validated champions as JSON, or the Champion TypeScript declaration.</dd>
+        </dl>
+        <p>
+          Changes in the editor are only in the current browser page. The
+          workbench does not save edits back into the file you opened. Copy
+          your changed text into your own <code>.brew</code> file if you want
+          to keep it. The page makes no backend calls and is not connected to
+          the parent project.
+        </p>
+      </section>
+
+      <section id="common-problems" class="panel guide-card">
         <p class="eyebrow">WHEN SOMETHING GOES WRONG</p>
         <h2>Common fixes</h2>
         <ul class="guide-steps">
-          <li><strong>Unknown field:</strong> check the spelling. Field names are listed above.</li>
-          <li><strong>Wrong operator:</strong> use <code>CONTAINS</code> for lists such as <code>playstyle</code>.</li>
-          <li><strong>String or list error:</strong> put text in double quotes and list values in <code>["one", "two"]</code>.</li>
+          <li><strong>Syntax error:</strong> check that strings have two double quotes, lists have <code>[ ]</code>, and each block has matching <code>{ }</code>. The error usually includes a line and column to help locate it.</li>
+          <li><strong>Unknown field:</strong> check the field name. Use <code>counters.weak_vs</code>, not just <code>weak_vs</code>, because the counter list lives inside <code>counters</code>.</li>
+          <li><strong>Wrong operator for a list:</strong> use <code>CONTAINS</code> or <code>NOT CONTAINS</code> for <code>playstyle</code>, counter lists, and build item lists. Use <code>==</code> or <code>!=</code> for single-value fields such as <code>role</code>.</li>
+          <li><strong>Missing champion information:</strong> every champion needs <code>role</code>, <code>damage_type</code>, <code>mobility</code>, <code>difficulty</code>, <code>playstyle</code>, and both counter lists.</li>
+          <li><strong>Zero results:</strong> check spelling and capitalization, then check whether <code>AND</code> is making the filter stricter than intended. A result of zero is not necessarily a syntax error.</li>
           <li><strong>“Unparsed edits”:</strong> parse again after changing the text. The workbench also reparses when you run a query.</li>
         </ul>
         <p>
-          This is a testing workbench only. It runs in your browser, makes no
-          backend calls, and is not connected to the parent project.
+          If you are unsure, start from a working champion or query in
+          <code>meta.brew</code>, change one value, then parse again. This makes
+          it easier to see which change caused an error.
         </p>
       </section>
     </main>
