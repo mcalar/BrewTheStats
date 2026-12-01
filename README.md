@@ -65,7 +65,7 @@ npm run web
 
 Open the local URL printed by Vite. The page starts with `meta.brew`; you can edit it or open another `.brew` file, inspect tokens and AST, run one or all queries, and download query JSON or generated champion artifacts. It runs locally and is not integrated into SpillTheStats.
 
-The GitHub Pages workflow also deploys this static workbench on pushes to `main` and `mcalar-brewthestats-dsl`. The deployed page is public and makes no backend calls.
+The GitHub Pages workflow deploys this static workbench on pushes to `main`. The deployed page is public and makes no backend calls.
 
 ## Development
 

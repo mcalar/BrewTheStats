@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - mcalar-brewthestats-dsl
   workflow_dispatch:
 
 permissions:
