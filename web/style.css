@@ -48,6 +48,24 @@ textarea,
   text-underline-offset: 3px;
 }
 
+.guide-index {
+  display: flex;
+  max-width: 920px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+  margin: 0 auto 18px;
+  padding: 12px;
+  border: 1px solid #bdb5a5;
+  background: #f5f1e8;
+  font: 0.75rem "Courier New", monospace;
+}
+
+.guide-index a {
+  color: #3e5940;
+  text-underline-offset: 3px;
+}
+
 .guide-page {
   display: grid;
   max-width: 920px;
@@ -81,6 +99,41 @@ textarea,
   border: 1px solid #d0c8b9;
   background: #fffdf8;
   font: 0.78rem/1.5 "Courier New", monospace;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.value-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fffdf8;
+  font: 0.77rem/1.5 "Courier New", monospace;
+}
+
+.value-table th,
+.value-table td {
+  padding: 8px;
+  border: 1px solid #d0c8b9;
+  text-align: left;
+  vertical-align: top;
+}
+
+.value-table thead {
+  color: #f7f4ed;
+  background: #475b43;
+}
+
+.value-table tbody th {
+  min-width: 150px;
+  font-weight: 400;
+}
+
+.guide-note {
+  padding: 10px;
+  border-left: 3px solid #87977d;
+  background: #e8ecdf;
 }
 
 .guide-list {
