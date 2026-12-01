@@ -1,0 +1,128 @@
+champion Yasuo {
+role: "mid"
+damage_type: "ad"
+mobility: "high"
+difficulty: "high"
+playstyle: ["aggressive", "burst", "melee"]
+counters {
+strong_vs: ["melee", "fighters"]
+weak_vs: ["cc", "mages"]
+}
+builds {
+crit: ["IE", "RFC", "BT"]
+}
+}
+
+champion Zed {
+role: "mid"
+damage_type: "ad"
+mobility: "high"
+difficulty: "high"
+playstyle: ["aggressive", "burst", "assassin"]
+counters {
+strong_vs: ["mages"]
+weak_vs: ["cc", "tanks"]
+}
+builds {
+lethality: ["Youmuu", "Edge of Night"]
+}
+}
+
+champion Kha'Zix {
+role: "mid"
+damage_type: "ad"
+mobility: "high"
+difficulty: "medium"
+playstyle: ["aggressive", "burst", "assassin"]
+counters {
+strong_vs: ["assassins"]
+weak_vs: ["cc", "tanks"]
+}
+builds {
+lethality: ["Youmuu", "Edge of Night"]
+}
+}
+
+champion Akali {
+role: "mid"
+damage_type: "ap"
+mobility: "high"
+difficulty: "high"
+playstyle: ["aggressive", "burst", "assassin"]
+counters {
+strong_vs: ["mages"]
+weak_vs: ["cc", "tanks"]
+}
+builds {
+assassin: ["Riftmaker", "Zhonya"]
+}
+}
+
+champion Fizz {
+role: "mid"
+damage_type: "ap"
+mobility: "high"
+difficulty: "medium"
+playstyle: ["aggressive", "burst", "assassin"]
+counters {
+strong_vs: ["mages"]
+weak_vs: ["cc", "tanks"]
+}
+builds {
+assassin: ["Luden", "Zhonya"]
+}
+}
+
+champion Garen {
+role: "top"
+damage_type: "ad"
+mobility: "low"
+difficulty: "low"
+playstyle: ["durable", "fighter"]
+counters {
+strong_vs: ["assassins"]
+weak_vs: ["ranged", "cc"]
+}
+builds {
+fighter: ["Black Cleaver", "Sterak"]
+}
+}
+
+champion Ahri {
+role: "mid"
+damage_type: "ap"
+mobility: "high"
+difficulty: "medium"
+playstyle: ["mobile", "burst"]
+counters {
+strong_vs: ["melee"]
+weak_vs: ["assassins", "cc"]
+}
+builds {
+mage: ["Luden", "Rabadon"]
+}
+}
+
+query aggressive_mid_recs {
+WHERE role == "mid"
+AND playstyle CONTAINS "aggressive"
+AND mobility == "high"
+}
+
+query anti_assassin_recs {
+WHERE counters.strong_vs CONTAINS "assassins"
+AND difficulty != "high"
+}
+
+query high_mobility {
+WHERE mobility == "high"
+}
+
+query durable_or_cc_resistant {
+WHERE playstyle CONTAINS "durable"
+OR counters.weak_vs NOT CONTAINS "cc"
+}
+
+query crit_builds {
+WHERE builds.crit CONTAINS "IE"
+}
