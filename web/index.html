@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A tiny local workbench for trying BrewTheStats .brew files."
+    />
+    <title>BrewTheStats Workbench</title>
+  </head>
+  <body>
+    <header class="page-header">
+      <p class="eyebrow">BREWTHESTATS / LOCAL WORKBENCH</p>
+      <h1>Champion query workbench</h1>
+      <p>
+        Paste a <code>.brew</code> file, check the tokens and AST, then run its
+        queries. Everything stays in this project; nothing is wired into
+        SpillTheStats.
+      </p>
+    </header>
+
+    <main>
+      <section class="panel source-panel" aria-labelledby="source-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">01 / INPUT</p>
+            <h2 id="source-heading">Brew file</h2>
+          </div>
+          <span id="status" class="status">Example loaded</span>
+        </div>
+        <div class="toolbar">
+          <label class="file-picker">
+            Open .brew
+            <input id="file-input" type="file" accept=".brew,text/plain" />
+          </label>
+          <button id="parse-button" class="button button-primary" type="button">
+            Parse + validate
+          </button>
+        </div>
+        <textarea id="source" spellcheck="false" aria-label="Brew source"></textarea>
+        <p class="hint">
+          Edit the sample or open your own file. Changes need parsing before the
+          results are current.
+        </p>
+        <pre id="error-output" class="error-output" role="alert" hidden></pre>
+      </section>
+
+      <section class="panel query-panel" aria-labelledby="query-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">02 / EXECUTE</p>
+            <h2 id="query-heading">Queries</h2>
+          </div>
+        </div>
+        <div class="toolbar">
+          <label for="query-select">Query</label>
+          <select id="query-select" disabled></select>
+          <button id="run-button" class="button button-primary" type="button" disabled>
+            Run query
+          </button>
+          <button id="run-all-button" class="button" type="button" disabled>
+            Run all
+          </button>
+        </div>
+        <div id="result-summary" class="result-summary">Parse a file to begin.</div>
+        <pre id="result-output" class="output" aria-live="polite"></pre>
+        <div class="toolbar download-toolbar">
+          <button id="download-results" class="button" type="button" disabled>
+            Download query JSON
+          </button>
+          <button id="download-champions" class="button" type="button" disabled>
+            Download champions.json
+          </button>
+          <button id="download-types" class="button" type="button" disabled>
+            Download champions.d.ts
+          </button>
+        </div>
+      </section>
+
+      <section class="panel inspection-panel" aria-labelledby="inspection-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">03 / INSPECT</p>
+            <h2 id="inspection-heading">What the parser sees</h2>
+          </div>
+          <span id="counts" class="hint">No parsed data</span>
+        </div>
+        <div class="inspection-grid">
+          <details open>
+            <summary>Tokens</summary>
+            <pre id="tokens-output" class="output"></pre>
+          </details>
+          <details>
+            <summary>AST</summary>
+            <pre id="ast-output" class="output"></pre>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Small, local, and deliberately plain.</span>
+      <span>Testing only. Not connected to the parent project.</span>
+    </footer>
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>

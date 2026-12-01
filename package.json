@@ -4,7 +4,7 @@
   "description": "A small DSL for validating and querying League of Legends champion data.",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12"
   },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -22,6 +22,9 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
+    "web": "vite web",
+    "web:build": "vite build web --outDir ../dist/web --emptyOutDir",
+    "typecheck:web": "tsc --noEmit -p tsconfig.web.json",
     "cli": "tsx src/cli.ts"
   },
   "dependencies": {
@@ -32,6 +35,7 @@
     "@types/node": "^22.15.30",
     "tsx": "^4.19.4",
     "typescript": "^5.8.3",
+    "vite": "^8.4.0",
     "vitest": "^5.1.2"
   }
 }
